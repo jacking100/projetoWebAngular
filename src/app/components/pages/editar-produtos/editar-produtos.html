@@ -1,0 +1,44 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4>Formulário de edição de produtos.</h4>
+            <p>Preencha os campos para editar um produto no sistema.</p>
+            <hr />
+
+            <form [formGroup]="formulario" (ngSubmit)="editarProduto()">
+
+            <div class="mb-2">
+                <label>Nome do produto:</label>
+                <input type="text" formControlName="nome" class="form-control" placeholder="Digite o nome aqui" />
+            </div>
+
+            <div class="mb-2">
+                <label>Preço do produto:</label>
+                <input type="text" formControlName="preco" class="form-control" placeholder="Digite o preço aqui" />
+            </div>
+
+            <div class="mb-2">
+                <label>Quantidade:</label>
+                <input type="number" formControlName="quantidade" class="form-control" placeholder="Digite a quantidade aqui" />
+            </div>
+
+            <div class="mb-2">
+                <label>Selecione a categoria:</label>
+                <select class="form-select" formControlName="categoriaId">
+                    <option value="">Escolha uma opção</option>
+                    <option *ngFor="let c of categorias()" value="{{ c.id }}">
+                        {{ c.nome | uppercase }}
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <input type="submit" class="btn btn-primary" value="Realizar Edição" />
+            </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

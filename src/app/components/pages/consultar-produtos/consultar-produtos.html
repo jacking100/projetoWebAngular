@@ -1,0 +1,52 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4>Listagem de produtos cadastrados.</h4>
+            <p>Consulte e gerencia a lista de produtos.</p>
+            <hr />
+
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Nome do produto</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Total</th>
+                        <th>Data/Hora</th>
+                        <th>Categoria</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let p of produtos()">
+                        <td>{{ p.nome | uppercase }}</td>
+                        <td>{{ p.preco | currency: 'BRL' }}</td>
+                        <td>{{ p.quantidade }}</td>
+                        <td>{{ p.preco * p.quantidade | currency: 'BRL' }}</td>
+                        <td>{{ p.dataHoraCriacao | date : 'dd/MM/yy HH:mm' }}</td>
+                        <td>{{ p.categoria.nome | uppercase }}</td>
+                        <td width="140">
+                            <button [routerLink]="['/pages/editar-produtos', p.id]" 
+                                class="btn btn-outline-primary btn-sm me-2">
+                                Editar
+                            </button>
+                            <button (click)="excluirProduto(p.id)" 
+                                class="btn btn-outline-danger btn-sm">
+                                Excluir
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="7">
+                            Quantidade de produtos exibidos: {{ produtos().length }}
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+    </div>
+</div>
